@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showroom | Mulungi Interiors | Furniture Collections in Kampala</title>
+    
+    <meta name="description" content="Visit our showroom for premium furniture collections - sofas, dining sets, bedroom furniture, and custom pieces available in Kampala.">
+    
+    <!-- CSS & FONT CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/line-awesome@1.3.0/dist/line-awesome/css/line-awesome.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0b6b63;
+            --primary-dark: #084c46;
+            --secondary-color: #d4a574;
+            --neutral-light: #f8f8f8;
+            --neutral-medium: #f1f1f1;
+            --neutral-dark: #333333;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.15);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition: all 0.3s ease;
+        }
+        
+        .showroom-hero {
+            background: linear-gradient(rgba(11, 107, 99, 0.9), rgba(11, 107, 99, 0.8)), url('https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: white;
+            padding: 120px 0 80px;
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            height: 100%;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .product-image {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 107, 99, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            padding: 20px;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            z-index: 2;
+        }
+        
+        .product-badge.sale {
+            background: #e74c3c;
+        }
+        
+        .product-badge.new {
+            background: var(--primary-color);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .product-old-price {
+            text-decoration: line-through;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+        
+        .product-category {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        /* Category Filter */
+        .category-filter .nav-link {
+            border: none;
+            padding: 10px 25px;
+            margin: 0 5px;
+            border-radius: 30px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            background: var(--neutral-light);
+            transition: var(--transition);
+        }
+        
+        .category-filter .nav-link.active,
+        .category-filter .nav-link:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Quick View Modal */
+        .quickview-modal .modal-dialog {
+            max-width: 900px;
+        }
+        
+        .quickview-modal .modal-content {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: none;
+        }
+        
+        .product-slider {
+            position: relative;
+        }
+        
+        .product-slider .swiper-slide {
+            height: 400px;
+        }
+        
+        .product-slider .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-details {
+            padding: 30px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--neutral-medium);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            width: fit-content;
+        }
+        
+        .quantity-btn {
+            background: var(--neutral-light);
+            border: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .quantity-btn:hover {
+            background: var(--neutral-medium);
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 40px;
+            border: none;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        /* Collection Banner */
+        .collection-banner {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            border-radius: var(--radius-lg);
+            padding: 60px;
+            color: white;
+            margin: 60px 0;
+        }
+        
+        /* Features Grid */
+        .feature-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .showroom-hero {
+                padding: 100px 0 60px;
+            }
+            
+            .collection-banner {
+                padding: 40px 20px;
+                margin: 40px 0;
+            }
+            
+            .product-slider .swiper-slide {
+                height: 300px;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+        
+        /* Shared styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 12px 32px;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="las la-arrow-up"></i>
+    </div>
+    
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20your%20furniture%20collections" 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Chat with us on WhatsApp">
+        <i class="lab la-whatsapp"></i>
+    </a>
+    
+    <!-- Header -->
+    <header class="header" id="main-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="logo">
+                        <span class="logo-text">Mulungi Interiors</span>
+                    </div>
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="showroom.html">Showroom</a></li>
+                        <li class="nav-item"><a class="nav-link" href="branches.html">Branches</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        <li class="nav-item ms-lg-2"><a class="btn btn-primary" href="contact.html#quote-form">Get Quote</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main>
+        <!-- Showroom Hero -->
+        <section class="showroom-hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8" data-aos="fade-right">
+                        <h1 class="display-4 fw-bold mb-4">Our Furniture Showroom</h1>
+                        <p class="lead mb-4" style="opacity: 0.9;">
+                            Discover our curated collection of premium furniture at our Gayaza Road showroom. Experience quality craftsmanship and design in person.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#collections" class="btn btn-light">View Collections</a>
+                            <a href="branches.html#gayaza-branch" class="btn btn-outline-light">Visit Showroom</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Collections Filter -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="section-title text-center mb-5" data-aos="fade-up">
+                    <h2>Browse Our Collections</h2>
+                    <p class="text-muted">Filter by category to find exactly what you're looking for</p>
+                </div>
+                
+                <div class="category-filter mb-5" data-aos="fade-up">
+                    <ul class="nav nav-pills justify-content-center" id="collectionTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all" type="button" role="tab">
+                                All Collections
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="sofas-tab" data-bs-toggle="tab" data-bs-target="#sofas" type="button" role="tab">
+                                <i class="las la-couch me-2"></i>Sofas & Seating
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="dining-tab" data-bs-toggle="tab" data-bs-target="#dining" type="button" role="tab">
+                                <i class="las la-utensils me-2"></i>Dining Sets
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="bedroom-tab" data-bs-toggle="tab" data-bs-target="#bedroom" type="button" role="tab">
+                                <i class="las la-bed me-2"></i>Bedroom Furniture
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="storage-tab" data-bs-toggle="tab" data-bs-target="#storage" type="button" role="tab">
+                                <i class="las la-archive me-2"></i>Storage Solutions
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Collections Grid -->
+                <div class="tab-content" id="collectionTabContent">
+                    <!-- All Collections -->
+                    <div class="tab-pane fade show active" id="all" role="tabpanel">
+                        <div class="row g-4">
+                            <!-- Product 1 -->
+                            <div class="col-md-6 col-lg-4 col-xl-3" data-aos="fade-up">
+                                <div class="product-card">
+                                    <div class="product-image">
+                                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Modern Fabric Sofa" 
+                                             loading="lazy">
+                                        <div class="product-badge new">New Arrival</div>
+                                        <div class="product-overlay">
+                                            <button class="btn btn-light mb-3" data-bs-toggle="modal" data-bs-target="#quickView1">Quick View</button>
+                                            <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20the%20Modern%20Fabric%20Sofa" 
+                                               class="btn btn-outline-light" target="_blank">
+                                                Inquire Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="product-info">
+                                        <p class="product-category">Sofas & Seating</p>
+                                        <h5 class="mb-2">Modern Fabric Sofa</h5>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="product-price">UGX 1,850,000</div>
+                                            <span class="badge bg-success">In Stock</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Product 2 -->
+                            <div class="col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="100">
+                                <div class="product-card">
+                                    <div class="product-image">
+                                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Leather Executive Chair" 
+                                             loading="lazy">
+                                        <div class="product-overlay">
+                                            <button class="btn btn-light mb-3" data-bs-toggle="modal" data-bs-target="#quickView2">Quick View</button>
+                                            <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20the%20Leather%20Executive%20Chair" 
+                                               class="btn btn-outline-light" target="_blank">
+                                                Inquire Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="product-info">
+                                        <p class="product-category">Seating</p>
+                                        <h5 class="mb-2">Leather Executive Chair</h5>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="product-price">UGX 650,000</div>
+                                            <span class="badge bg-success">In Stock</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Product 3 -->
+                            <div class="col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="200">
+                                <div class="product-card">
+                                    <div class="product-image">
+                                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Wooden Dining Table Set" 
+                                             loading="lazy">
+                                        <div class="product-badge sale">Sale</div>
+                                        <div class="product-overlay">
+                                            <button class="btn btn-light mb-3" data-bs-toggle="modal" data-bs-target="#quickView3">Quick View</button>
+                                            <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20the%20Wooden%20Dining%20Table%20Set" 
+                                               class="btn btn-outline-light" target="_blank">
+                                                Inquire Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="product-info">
+                                        <p class="product-category">Dining Sets</p>
+                                        <h5 class="mb-2">Wooden Dining Table Set</h5>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <span class="product-price">UGX 2,450,000</span>
+                                                <span class="product-old-price">UGX 3,200,000</span>
+                                            </div>
+                                            <span class="badge bg-warning">Limited Stock</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Product 4 -->
+                            <div class="col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="300">
+                                <div class="product-card">
+                                    <div class="product-image">
+                                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="King Size Bed Frame" 
+                                             loading="lazy">
+                                        <div class="product-overlay">
+                                            <button class="btn btn-light mb-3" data-bs-toggle="modal" data-bs-target="#quickView4">Quick View</button>
+                                            <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20the%20King%20Size%20Bed%20Frame" 
+                                               class="btn btn-outline-light" target="_blank">
+                                                Inquire Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="product-info">
+                                        <p class="product-category">Bedroom Furniture</p>
+                                        <h5 class="mb-2">King Size Bed Frame</h5>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="product-price">UGX 1,950,000</div>
+                                            <span class="badge bg-success">In Stock</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Product 5 -->
+                            <div class="col-md-6 col-lg-4 col-xl-3" data-aos="fade-up">
+                                <div class="product-card">
+                                    <div class="product-image">
+                                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Wardrobe Cabinet" 
+                                             loading="lazy">
+                                        <div class="product-overlay">
+                                            <button class="btn btn-light mb-3" data-bs-toggle="modal" data-bs-target="#quickView5">Quick View</button>
+                                            <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20the%20Wardrobe%20Cabinet" 
+                                               class="btn btn-outline-light" target="_blank">
+                                                Inquire Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="product-info">
+                                        <p class="product-category">Storage Solutions</p>
+                                        <h5 class="mb-2">Wardrobe Cabinet</h5>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="product-price">UGX 1,250,000</div>
+                                            <span class="badge bg-success">In Stock</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Product 6 -->
+                            <div class="col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="100">
+                                <div class="product-card">
+                                    <div class="product-image">
+                                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Coffee Table" 
+                                             loading="lazy">
+                                        <div class="product-badge new">New Arrival</div>
+                                        <div class="product-overlay">
+                                            <button class="btn btn-light mb-3" data-bs-toggle="modal" data-bs-target="#quickView6">Quick View</button>
+                                            <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20the%20Coffee%20Table" 
+                                               class="btn btn-outline-light" target="_blank">
+                                                Inquire Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="product-info">
+                                        <p class="product-category">Living Room</p>
+                                        <h5 class="mb-2">Modern Coffee Table</h5>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="product-price">UGX 450,000</div>
+                                            <span class="badge bg-success">In Stock</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Product 7 -->
+                            <div class="col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="200">
+                                <div class="product-card">
+                                    <div class="product-image">
+                                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Bookshelf Unit" 
+                                             loading="lazy">
+                                        <div class="product-overlay">
+                                            <button class="btn btn-light mb-3" data-bs-toggle="modal" data-bs-target="#quickView7">Quick View</button>
+                                            <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20the%20Bookshelf%20Unit" 
+                                               class="btn btn-outline-light" target="_blank">
+                                                Inquire Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="product-info">
+                                        <p class="product-category">Storage Solutions</p>
+                                        <h5 class="mb-2">Bookshelf Unit</h5>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="product-price">UGX 750,000</div>
+                                            <span class="badge bg-success">In Stock</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Product 8 -->
+                            <div class="col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="300">
+                                <div class="product-card">
+                                    <div class="product-image">
+                                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Dining Chairs Set" 
+                                             loading="lazy">
+                                        <div class="product-overlay">
+                                            <button class="btn btn-light mb-3" data-bs-toggle="modal" data-bs-target="#quickView8">Quick View</button>
+                                            <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20the%20Dining%20Chairs%20Set" 
+                                               class="btn btn-outline-light" target="_blank">
+                                                Inquire Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="product-info">
+                                        <p class="product-category">Dining Sets</p>
+                                        <h5 class="mb-2">Dining Chairs Set (4)</h5>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="product-price">UGX 850,000</div>
+                                            <span class="badge bg-success">In Stock</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Other category tabs would contain similar content -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Collection Banner -->
+        <section id="collections">
+            <div class="container">
+                <div class="collection-banner" data-aos="fade-up">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h2 class="text-white mb-3">Premium Furniture Collections</h2>
+                            <p class="text-white mb-4" style="opacity: 0.9;">
+                                Visit our Gayaza Road showroom to experience our complete furniture collections. From contemporary designs to classic pieces, we have something for every style and budget.
+                            </p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="branches.html#gayaza-branch" class="btn btn-light">Visit Showroom</a>
+                                <a href="contact.html#consultation" class="btn btn-outline-light">Schedule Appointment</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Showroom Features -->
+        <section class="py-5">
+            <div class="container">
+                <div class="section-title text-center mb-5" data-aos="fade-up">
+                    <h2>Why Visit Our Showroom?</h2>
+                    <p class="text-muted">Experience the Mulungi Interiors difference</p>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="las la-couch text-white" style="font-size: 2rem;"></i>
+                            </div>
+                            <h5 class="mb-3">Hands-On Experience</h5>
+                            <p class="mb-0">Touch, feel, and test our furniture pieces to ensure they meet your comfort and quality standards.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="las la-user-check text-white" style="font-size: 2rem;"></i>
+                            </div>
+                            <h5 class="mb-3">Expert Consultation</h5>
+                            <p class="mb-0">Get personalized advice from our interior design experts on furniture selection and placement.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="las la-truck text-white" style="font-size: 2rem;"></i>
+                            </div>
+                            <h5 class="mb-3">Delivery & Installation</h5>
+                            <p class="mb-0">Professional delivery and installation services available for all showroom purchases.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="las la-shield-alt text-white" style="font-size: 2rem;"></i>
+                            </div>
+                            <h5 class="mb-3">Warranty & Support</h5>
+                            <p class="mb-0">All showroom purchases come with warranty coverage and ongoing after-sales support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Price Request Form -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                        <h2 class="mb-4">Request Price & Availability</h2>
+                        <p class="mb-4">
+                            Interested in a specific piece? Fill out our quick form to get pricing, availability, and delivery information for any item in our collection.
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <i class="las la-phone text-primary me-3" style="font-size: 2rem;"></i>
+                            <div>
+                                <h5 class="mb-1">Prefer to Call?</h5>
+                                <p class="mb-0">Contact our showroom directly at <strong>+256 704 004 772</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <form id="priceRequestForm" class="bg-white p-4 rounded-3 shadow-sm">
+                            <div class="mb-3">
+                                <label for="productName" class="form-label">Product Name</label>
+                                <input type="text" class="form-control" id="productName" placeholder="Which product are you interested in?" required>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="customerName" class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" id="customerName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="customerPhone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="customerPhone" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="customerEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="customerEmail" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="deliveryLocation" class="form-label">Delivery Location (Optional)</label>
+                                <input type="text" class="form-control" id="deliveryLocation" placeholder="Where should we deliver to?">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="additionalNotes" class="form-label">Additional Notes</label>
+                                <textarea class="form-control" id="additionalNotes" rows="3" placeholder="Any specific requirements or questions?"></textarea>
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="newsletterOptIn" checked>
+                                <label class="form-check-label" for="newsletterOptIn">
+                                    Send me updates on new arrivals and promotions
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">Request Price Information</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Quick View Modals -->
+    <!-- Modal 1 -->
+    <div class="modal fade quickview-modal" id="quickView1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="row g-0">
+                        <div class="col-lg-6">
+                            <div class="product-slider">
+                                <div class="swiper" id="productSlider1">
+                                    <div class="swiper-wrapper">
+                                        <div class="swiper-slide">
+                                            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                                 alt="Modern Fabric Sofa">
+                                        </div>
+                                        <div class="swiper-slide">
+                                            <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                                 alt="Modern Fabric Sofa angle 2">
+                                        </div>
+                                    </div>
+                                    <div class="swiper-pagination"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="product-details">
+                                <h3 class="mb-3">Modern Fabric Sofa</h3>
+                                <div class="product-price mb-3">UGX 1,850,000</div>
+                                
+                                <div class="product-meta mb-4">
+                                    <p><strong>Category:</strong> Sofas & Seating</p>
+                                    <p><strong>Availability:</strong> <span class="text-success">In Stock</span></p>
+                                    <p><strong>Material:</strong> Premium Fabric, Solid Wood Frame</p>
+                                    <p><strong>Dimensions:</strong> 220cm (L) × 95cm (D) × 85cm (H)</p>
+                                    <p><strong>Color Options:</strong> Gray, Navy Blue, Beige</p>
+                                </div>
+                                
+                                <p class="mb-4">
+                                    This modern fabric sofa combines comfort with contemporary design. Features high-density foam cushions, solid wood frame, and removable, washable covers.
+                                </p>
+                                
+                                <div class="product-actions">
+                                    <div class="quantity-selector me-3">
+                                        <button class="quantity-btn minus">-</button>
+                                        <input type="number" class="quantity-input" value="1" min="1" max="10">
+                                        <button class="quantity-btn plus">+</button>
+                                    </div>
+                                    
+                                    <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20purchase%20the%20Modern%20Fabric%20Sofa" 
+                                       class="btn btn-primary" target="_blank">
+                                        <i class="lab la-whatsapp me-2"></i> Purchase via WhatsApp
+                                    </a>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <button class="btn btn-outline-primary" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add more quick view modals as needed -->
+    
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-brand mb-3">
+                        <h3 class="text-white">Mulungi Interiors</h3>
+                    </div>
+                    <p class="mb-4" style="opacity: 0.8;">
+                        Transforming interiors in Kampala with innovative design and quality craftsmanship since our inception.
+                    </p>
+                    <div class="contact-info">
+                        <p class="mb-2">
+                            <i class="las la-phone me-2"></i>
+                            <strong>+256 704 004 772</strong>
+                        </p>
+                        <p class="mb-2">
+                            <i class="las la-envelope me-2"></i>
+                            <a href="mailto:showroom@mulungi-interiors.com" class="text-white" style="opacity: 0.9;">showroom@mulungi-interiors.com</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white" style="opacity: 0.8;">Home</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-white" style="opacity: 0.8;">About Us</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-white" style="opacity: 0.8;">Services</a></li>
+                        <li class="mb-2"><a href="projects.html" class="text-white" style="opacity: 0.8;">Projects</a></li>
+                        <li><a href="contact.html" class="text-white" style="opacity: 0.8;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Showroom Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2" style="opacity: 0.8;">
+                            <i class="las la-map-marker me-2"></i>
+                            <strong>Location:</strong> Gayaza Road, Kumbuzi
+                        </li>
+                        <li class="mb-2" style="opacity: 0.8;">
+                            <i class="las la-clock me-2"></i>
+                            <strong>Hours:</strong> Mon-Fri 8AM-6PM
+                        </li>
+                        <li class="mb-2" style="opacity: 0.8;">
+                            <i class="las la-parking me-2"></i>
+                            <strong>Parking:</strong> Available
+                        </li>
+                        <li style="opacity: 0.8;">
+                            <i class="las la-calendar me-2"></i>
+                            <strong>Appointments:</strong> Recommended
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h5 class="mb-3">Our Collections</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2" style="opacity: 0.8;">Sofas & Seating</li>
+                        <li class="mb-2" style="opacity: 0.8;">Dining Furniture</li>
+                        <li class="mb-2" style="opacity: 0.8;">Bedroom Sets</li>
+                        <li class="mb-2" style="opacity: 0.8;">Storage Solutions</li>
+                        <li style="opacity: 0.8;">Custom Orders</li>
+                    </ul>
+                    
+                    <h5 class="mb-3 mt-4">Follow Our Showroom</h5>
+                    <div class="social-links">
+                        <a href="https://instagram.com" target="_blank" class="text-white me-3" style="font-size: 1.2rem; opacity: 0.8;" aria-label="Instagram">
+                            <i class="lab la-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" class="text-white me-3" style="font-size: 1.2rem; opacity: 0.8;" aria-label="Facebook">
+                            <i class="lab la-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="mb-0" style="opacity: 0.7;">
+                        &copy; <span id="currentYear"></span> Mulungi Interiors. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0" style="opacity: 0.7;">
+                        <a href="privacy.html" class="text-white me-3" style="opacity: 0.7;">Privacy Policy</a>
+                        <a href="terms.html" class="text-white" style="opacity: 0.7;">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Back to top button
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('active');
+            } else {
+                backToTopBtn.classList.remove('active');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Quantity selector functionality
+        document.querySelectorAll('.quantity-selector').forEach(selector => {
+            const minusBtn = selector.querySelector('.minus');
+            const plusBtn = selector.querySelector('.plus');
+            const input = selector.querySelector('.quantity-input');
+            
+            minusBtn.addEventListener('click', function() {
+                let value = parseInt(input.value);
+                if (value > 1) {
+                    input.value = value - 1;
+                }
+            });
+            
+            plusBtn.addEventListener('click', function() {
+                let value = parseInt(input.value);
+                if (value < 10) {
+                    input.value = value + 1;
+                }
+            });
+        });
+        
+        // Initialize Swiper for product sliders
+        const productSliders = [];
+        
+        document.querySelectorAll('.quickview-modal').forEach((modal, index) => {
+            modal.addEventListener('shown.bs.modal', function() {
+                const sliderId = `productSlider${index + 1}`;
+                const sliderElement = document.getElementById(sliderId);
+                
+                if (sliderElement && !productSliders[index]) {
+                    productSliders[index] = new Swiper(sliderElement, {
+                        pagination: {
+                            el: '.swiper-pagination',
+                            clickable: true,
+                        },
+                        loop: true,
+                    });
+                }
+            });
+            
+            modal.addEventListener('hidden.bs.modal', function() {
+                if (productSliders[index]) {
+                    productSliders[index].destroy();
+                    productSliders[index] = null;
+                }
+            });
+        });
+        
+        // Price request form submission
+        const priceRequestForm = document.getElementById('priceRequestForm');
+        
+        if (priceRequestForm) {
+            priceRequestForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = {
+                    productName: document.getElementById('productName').value,
+                    customerName: document.getElementById('customerName').value,
+                    customerPhone: document.getElementById('customerPhone').value,
+                    customerEmail: document.getElementById('customerEmail').value,
+                    deliveryLocation: document.getElementById('deliveryLocation').value,
+                    additionalNotes: document.getElementById('additionalNotes').value,
+                    newsletterOptIn: document.getElementById('newsletterOptIn').checked
+                };
+                
+                // Here you would normally send this data to your server or EmailJS
+                // For now, we'll simulate a successful submission
+                
+                // Show success message
+                alert('Thank you for your inquiry! We will contact you within 24 hours with pricing and availability information.');
+                
+                // Reset form
+                priceRequestForm.reset();
+                
+                // In a real implementation, you would use EmailJS or Formspree:
+                // emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', formData)
+                //     .then(response => {
+                //         alert('Request submitted successfully!');
+                //         form.reset();
+                //     })
+                //     .catch(error => {
+                //         alert('There was an error submitting your request. Please try again.');
+                //     });
+            });
+        }
+    </script>
+</body>
+</html>

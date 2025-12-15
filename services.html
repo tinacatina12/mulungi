@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Mulungi Interiors | Interior Design & Custom Furniture in Kampala</title>
+    
+    <meta name="description" content="Complete interior design services in Kampala: false TV walls, custom kitchens, wardrobes, gypsum ceilings, furniture sales, and after-sales service.">
+    
+    <!-- CSS & FONT CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/line-awesome@1.3.0/dist/line-awesome/css/line-awesome.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    
+    <style>
+        :root {
+            --primary-color: #0b6b63;
+            --primary-dark: #084c46;
+            --primary-light: #0e8a7f;
+            --secondary-color: #d4a574;
+            --neutral-light: #f8f8f8;
+            --neutral-medium: #f1f1f1;
+            --neutral-dark: #333333;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.15);
+            --radius-md: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        .services-hero {
+            background: linear-gradient(rgba(11, 107, 99, 0.9), rgba(11, 107, 99, 0.8)), url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: white;
+            padding: 120px 0 80px;
+        }
+        
+        .service-detail-card {
+            border: none;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            height: 100%;
+        }
+        
+        .service-detail-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .service-image {
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .service-icon-large {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .process-step {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .process-step::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .process-step:nth-child(1)::before { content: '1'; }
+        .process-step:nth-child(2)::before { content: '2'; }
+        .process-step:nth-child(3)::before { content: '3'; }
+        .process-step:nth-child(4)::before { content: '4'; }
+        .process-step:nth-child(5)::before { content: '5'; }
+        
+        .feature-list li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .service-tabs .nav-link {
+            border: none;
+            padding: 15px 25px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+        }
+        
+        .service-tabs .nav-link.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .pricing-card {
+            border: 2px solid var(--neutral-medium);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+        
+        .price-period {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Shared styles from previous pages */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 12px 32px;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        @media (max-width: 768px) {
+            .services-hero {
+                padding: 100px 0 60px;
+            }
+            
+            .service-tabs .nav-link {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="las la-arrow-up"></i>
+    </div>
+    
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20your%20services" 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Chat with us on WhatsApp">
+        <i class="lab la-whatsapp"></i>
+    </a>
+    
+    <!-- Header -->
+    <header class="header" id="main-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="logo">
+                        <span class="logo-text">Mulungi Interiors</span>
+                    </div>
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="showroom.html">Showroom</a></li>
+                        <li class="nav-item"><a class="nav-link" href="branches.html">Branches</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        <li class="nav-item ms-lg-2"><a class="btn btn-primary" href="contact.html#quote-form">Get Quote</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main>
+        <!-- Services Hero -->
+        <section class="services-hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8" data-aos="fade-right">
+                        <h1 class="display-4 fw-bold mb-4">Our Comprehensive Services</h1>
+                        <p class="lead mb-0" style="opacity: 0.9;">
+                            From concept to completion, we provide complete interior solutions for homes and businesses across Kampala.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Services Tabs -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="service-tabs">
+                    <ul class="nav nav-pills justify-content-center mb-4" id="servicesTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="tvwalls-tab" data-bs-toggle="tab" data-bs-target="#tvwalls" type="button" role="tab">
+                                <i class="las la-tv me-2"></i> TV Wall Units
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="kitchens-tab" data-bs-toggle="tab" data-bs-target="#kitchens" type="button" role="tab">
+                                <i class="las la-utensils me-2"></i> Kitchens
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="wardrobes-tab" data-bs-toggle="tab" data-bs-target="#wardrobes" type="button" role="tab">
+                                <i class="las la-archive me-2"></i> Wardrobes
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="gypsum-tab" data-bs-toggle="tab" data-bs-target="#gypsum" type="button" role="tab">
+                                <i class="las la-layer-group me-2"></i> Gypsum Work
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content" id="servicesTabContent">
+                        <!-- TV Walls Tab -->
+                        <div class="tab-pane fade show active" id="tvwalls" role="tabpanel" data-aos="fade-up">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6 mb-4 mb-lg-0">
+                                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                         alt="Custom TV wall unit with lighting" 
+                                         class="img-fluid rounded-3 shadow"
+                                         loading="lazy">
+                                </div>
+                                <div class="col-lg-6">
+                                    <h3 class="mb-4">Custom False TV Wall Units</h3>
+                                    <p class="mb-4">Create the perfect focal point for your living room with our custom-designed TV wall units. We combine aesthetics with functionality to maximize space and style.</p>
+                                    
+                                    <h5 class="mb-3">Features:</h5>
+                                    <ul class="feature-list list-unstyled mb-4">
+                                        <li>Custom sizing to fit any wall space</li>
+                                        <li>Integrated LED lighting systems</li>
+                                        <li>Hidden cable management</li>
+                                        <li>Built-in storage shelves and cabinets</li>
+                                        <li>Variety of finishes (paint, veneer, laminate)</li>
+                                        <li>Optional fireplace integration</li>
+                                    </ul>
+                                    
+                                    <a href="contact.html#quote-form" class="btn btn-primary">Get Free Quote</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Kitchens Tab -->
+                        <div class="tab-pane fade" id="kitchens" role="tabpanel" data-aos="fade-up">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6 mb-4 mb-lg-0">
+                                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                         alt="Modern kitchen design" 
+                                         class="img-fluid rounded-3 shadow"
+                                         loading="lazy">
+                                </div>
+                                <div class="col-lg-6">
+                                    <h3 class="mb-4">Custom Kitchen Design & Installation</h3>
+                                    <p class="mb-4">Transform your kitchen into a functional and beautiful space with our custom cabinetry and layout designs. We optimize workflow while creating a stylish environment.</p>
+                                    
+                                    <h5 class="mb-3">Our Kitchen Services:</h5>
+                                    <ul class="feature-list list-unstyled mb-4">
+                                        <li>Custom cabinet design and fabrication</li>
+                                        <li>Countertop installation (quartz, granite, laminate)</li>
+                                        <li>Space planning and layout optimization</li>
+                                        <li>Pantry and storage solutions</li>
+                                        <li>Lighting design and installation</li>
+                                        <li>Backsplash and wall treatments</li>
+                                    </ul>
+                                    
+                                    <a href="contact.html#quote-form" class="btn btn-primary">Design My Kitchen</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Wardrobes Tab -->
+                        <div class="tab-pane fade" id="wardrobes" role="tabpanel" data-aos="fade-up">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6 mb-4 mb-lg-0">
+                                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                         alt="Custom wardrobe design" 
+                                         class="img-fluid rounded-3 shadow"
+                                         loading="lazy">
+                                </div>
+                                <div class="col-lg-6">
+                                    <h3 class="mb-4">Custom Wardrobes & Closet Systems</h3>
+                                    <p class="mb-4">Maximize your storage space with our custom wardrobe solutions. We design closets that fit your specific needs, lifestyle, and available space.</p>
+                                    
+                                    <h5 class="mb-3">Wardrobe Features:</h5>
+                                    <ul class="feature-list list-unstyled mb-4">
+                                        <li>Walk-in wardrobe design and installation</li>
+                                        <li>Built-in shelving and hanging systems</li>
+                                        <li>Drawer systems and accessory storage</li>
+                                        <li>Lighting integration</li>
+                                        <li>Mirror and glass door options</li>
+                                        <li>Space-saving sliding door systems</li>
+                                    </ul>
+                                    
+                                    <a href="contact.html#quote-form" class="btn btn-primary">Design My Wardrobe</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Gypsum Tab -->
+                        <div class="tab-pane fade" id="gypsum" role="tabpanel" data-aos="fade-up">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6 mb-4 mb-lg-0">
+                                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                         alt="Gypsum ceiling design" 
+                                         class="img-fluid rounded-3 shadow"
+                                         loading="lazy">
+                                </div>
+                                <div class="col-lg-6">
+                                    <h3 class="mb-4">Gypsum Ceilings & Decorative Walls</h3>
+                                    <p class="mb-4">Add elegance and character to any room with our gypsum ceiling and wall designs. We create beautiful, durable finishes that transform ordinary spaces.</p>
+                                    
+                                    <h5 class="mb-3">Gypsum Services:</h5>
+                                    <ul class="feature-list list-unstyled mb-4">
+                                        <li>False ceiling design and installation</li>
+                                        <li>Decorative wall panels and features</li>
+                                        <li>Cove lighting and recessed lighting integration</li>
+                                        <li>Architectural moldings and cornices</li>
+                                        <li>Partition walls and room dividers</li>
+                                        <li>Custom decorative elements</li>
+                                    </ul>
+                                    
+                                    <a href="contact.html#quote-form" class="btn btn-primary">Get Ceiling Quote</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- All Services Grid -->
+        <section class="py-5">
+            <div class="container">
+                <div class="section-title text-center mb-5" data-aos="fade-up">
+                    <h2>All Our Services</h2>
+                    <p class="text-muted">Complete interior solutions for every space</p>
+                </div>
+                
+                <div class="row g-4">
+                    <!-- Service 1 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="service-detail-card" id="service-tv-walls">
+                            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="TV wall unit" 
+                                 class="img-fluid service-image w-100"
+                                 loading="lazy">
+                            <div class="p-4">
+                                <div class="service-icon-large mx-auto">
+                                    <i class="las la-tv text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h4 class="text-center mb-3">False TV Wall Units</h4>
+                                <p class="text-center mb-4">Custom entertainment walls with integrated storage, lighting, and cable management.</p>
+                                <div class="text-center">
+                                    <a href="#tvwalls" class="btn btn-outline-primary btn-sm">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="service-detail-card">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Custom kitchen" 
+                                 class="img-fluid service-image w-100"
+                                 loading="lazy">
+                            <div class="p-4">
+                                <div class="service-icon-large mx-auto">
+                                    <i class="las la-utensils text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h4 class="text-center mb-3">Custom Kitchens</h4>
+                                <p class="text-center mb-4">Bespoke kitchen designs with custom cabinetry, countertops, and efficient layouts.</p>
+                                <div class="text-center">
+                                    <a href="#kitchens" class="btn btn-outline-primary btn-sm">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="service-detail-card">
+                            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Custom wardrobe" 
+                                 class="img-fluid service-image w-100"
+                                 loading="lazy">
+                            <div class="p-4">
+                                <div class="service-icon-large mx-auto">
+                                    <i class="las la-archive text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h4 class="text-center mb-3">Wardrobes & Closets</h4>
+                                <p class="text-center mb-4">Smart storage solutions including walk-in wardrobes and custom closet systems.</p>
+                                <div class="text-center">
+                                    <a href="#wardrobes" class="btn btn-outline-primary btn-sm">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 4 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="service-detail-card">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Gypsum ceiling" 
+                                 class="img-fluid service-image w-100"
+                                 loading="lazy">
+                            <div class="p-4">
+                                <div class="service-icon-large mx-auto">
+                                    <i class="las la-layer-group text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h4 class="text-center mb-3">Gypsum Ceilings & Walls</h4>
+                                <p class="text-center mb-4">Decorative false ceilings, wall panels, and architectural moldings.</p>
+                                <div class="text-center">
+                                    <a href="#gypsum" class="btn btn-outline-primary btn-sm">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 5 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="service-detail-card">
+                            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Custom furniture" 
+                                 class="img-fluid service-image w-100"
+                                 loading="lazy">
+                            <div class="p-4">
+                                <div class="service-icon-large mx-auto">
+                                    <i class="las la-couch text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h4 class="text-center mb-3">Custom Furniture</h4>
+                                <p class="text-center mb-4">Handcrafted furniture pieces designed specifically for your space and style.</p>
+                                <div class="text-center">
+                                    <a href="showroom.html" class="btn btn-outline-primary btn-sm">View Collection</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 6 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="service-detail-card">
+                            <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Showroom furniture" 
+                                 class="img-fluid service-image w-100"
+                                 loading="lazy">
+                            <div class="p-4">
+                                <div class="service-icon-large mx-auto">
+                                    <i class="las la-store text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h4 class="text-center mb-3">Showroom Furniture Sales</h4>
+                                <p class="text-center mb-4">Curated furniture collections available for purchase at our Gayaza Road showroom.</p>
+                                <div class="text-center">
+                                    <a href="showroom.html" class="btn btn-outline-primary btn-sm">Visit Showroom</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Our Process -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="section-title text-center mb-5" data-aos="fade-up">
+                    <h2>Our Design Process</h2>
+                    <p class="text-muted">How we bring your vision to life</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-10 mx-auto">
+                        <div class="process-step" data-aos="fade-right">
+                            <h4>Initial Consultation</h4>
+                            <p>We meet to understand your needs, preferences, budget, and timeline. This can be at our showroom, your location, or via video call.</p>
+                        </div>
+                        
+                        <div class="process-step" data-aos="fade-right" data-aos-delay="100">
+                            <h4>Concept Development</h4>
+                            <p>Our designers create initial concepts, including mood boards, color schemes, and layout options tailored to your space and style.</p>
+                        </div>
+                        
+                        <div class="process-step" data-aos="fade-right" data-aos-delay="200">
+                            <h4>Detailed Design & Quotation</h4>
+                            <p>We develop detailed designs, 3D renderings, and provide a comprehensive quotation with transparent pricing.</p>
+                        </div>
+                        
+                        <div class="process-step" data-aos="fade-right" data-aos-delay="300">
+                            <h4>Production & Installation</h4>
+                            <p>Our skilled craftsmen bring the designs to life with precision and quality materials, followed by professional installation.</p>
+                        </div>
+                        
+                        <div class="process-step" data-aos="fade-right" data-aos-delay="400">
+                            <h4>Final Handover & After-Sales</h4>
+                            <p>We conduct a final walkthrough, provide care instructions, and offer ongoing after-sales support and maintenance.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5" data-aos="fade-up">
+                    <a href="contact.html#quote-form" class="btn btn-primary btn-lg">Start Your Project</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Service Packages -->
+        <section class="py-5">
+            <div class="container">
+                <div class="section-title text-center mb-5" data-aos="fade-up">
+                    <h2>Service Packages</h2>
+                    <p class="text-muted">Flexible options for different needs and budgets</p>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="pricing-card h-100">
+                            <h4 class="mb-3">Basic Installation</h4>
+                            <div class="price-amount mb-2">From UGX 1.5M</div>
+                            <div class="price-period mb-4">Per room</div>
+                            
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Single room design</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Basic false ceiling</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Standard TV wall unit</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Basic lighting fixtures</li>
+                                <li class="mb-3"><i class="las la-times text-secondary me-2"></i> Custom furniture</li>
+                                <li class="mb-3"><i class="las la-times text-secondary me-2"></i> 3D renderings</li>
+                            </ul>
+                            
+                            <a href="contact.html#quote-form" class="btn btn-outline-primary w-100">Get Quote</a>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="pricing-card h-100 featured">
+                            <div class="badge bg-primary position-absolute" style="top: -10px; right: 20px; padding: 5px 15px;">Most Popular</div>
+                            <h4 class="mb-3">Complete Room Makeover</h4>
+                            <div class="price-amount mb-2">From UGX 4.5M</div>
+                            <div class="price-period mb-4">Per room</div>
+                            
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Complete room design</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Premium false ceiling</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Custom TV wall with storage</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Integrated lighting system</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> 3D renderings included</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Custom furniture options</li>
+                            </ul>
+                            
+                            <a href="contact.html#quote-form" class="btn btn-primary w-100">Start Project</a>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="pricing-card h-100">
+                            <h4 class="mb-3">Full House Package</h4>
+                            <div class="price-amount mb-2">From UGX 15M</div>
+                            <div class="price-period mb-4">Complete house</div>
+                            
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Whole house interior design</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> All rooms + living areas</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Custom kitchen & wardrobes</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Premium finishes throughout</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> Project management included</li>
+                                <li class="mb-3"><i class="las la-check text-success me-2"></i> After-sales maintenance</li>
+                            </ul>
+                            
+                            <a href="contact.html#quote-form" class="btn btn-outline-primary w-100">Contact for Quote</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-5 text-center" data-aos="fade-up">
+                    <p class="mb-0"><i class="las la-info-circle me-2"></i> All packages include free initial consultation and site visit. Prices may vary based on materials, size, and specific requirements.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- After-Sales Service -->
+        <section class="py-5 bg-primary text-white">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mb-4 mb-lg-0" data-aos="fade-right">
+                        <h2 class="text-white mb-3">Comprehensive After-Sales Service</h2>
+                        <p class="mb-0" style="opacity: 0.9;">
+                            Our relationship doesn't end at installation. We offer 12-month warranty on all workmanship, maintenance services, and ongoing support to ensure your space remains beautiful for years to come.
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                        <a href="contact.html#support" class="btn btn-light">Request Maintenance</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-brand mb-3">
+                        <h3 class="text-white">Mulungi Interiors</h3>
+                    </div>
+                    <p class="mb-4" style="opacity: 0.8;">
+                        Transforming interiors in Kampala with innovative design and quality craftsmanship since our inception.
+                    </p>
+                    <div class="contact-info">
+                        <p class="mb-2">
+                            <i class="las la-phone me-2"></i>
+                            <strong>+256 704 004 772</strong>
+                        </p>
+                        <p class="mb-2">
+                            <i class="las la-envelope me-2"></i>
+                            <a href="mailto:info@mulungi-interiors.com" class="text-white" style="opacity: 0.9;">info@mulungi-interiors.com</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white" style="opacity: 0.8;">Home</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-white" style="opacity: 0.8;">About Us</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-white" style="opacity: 0.8;">Services</a></li>
+                        <li class="mb-2"><a href="projects.html" class="text-white" style="opacity: 0.8;">Projects</a></li>
+                        <li><a href="contact.html" class="text-white" style="opacity: 0.8;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Our Services</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2" style="opacity: 0.8;">Interior Design</li>
+                        <li class="mb-2" style="opacity: 0.8;">Custom Furniture</li>
+                        <li class="mb-2" style="opacity: 0.8;">Gypsum Ceilings & Walls</li>
+                        <li class="mb-2" style="opacity: 0.8;">Showroom Furniture Sales</li>
+                        <li style="opacity: 0.8;">After-Sales Service</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h5 class="mb-3">Our Branches</h5>
+                    <div class="mb-4">
+                        <p class="mb-2" style="opacity: 0.8;">
+                            <i class="las la-map-marker me-2"></i>
+                            <strong>Namuwongo Rd:</strong> Eighth St, Kampala
+                        </p>
+                        <p style="opacity: 0.8;">
+                            <i class="las la-map-marker me-2"></i>
+                            <strong>Gayaza Road:</strong> Kumbuzi, Kampala
+                        </p>
+                    </div>
+                    
+                    <h5 class="mb-3">Follow Us</h5>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="text-white me-3" style="font-size: 1.2rem; opacity: 0.8;" aria-label="Facebook">
+                            <i class="lab la-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="text-white me-3" style="font-size: 1.2rem; opacity: 0.8;" aria-label="Instagram">
+                            <i class="lab la-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="text-white" style="font-size: 1.2rem; opacity: 0.8;" aria-label="Twitter">
+                            <i class="lab la-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="mb-0" style="opacity: 0.7;">
+                        &copy; <span id="currentYear"></span> Mulungi Interiors. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0" style="opacity: 0.7;">
+                        <a href="privacy.html" class="text-white me-3" style="opacity: 0.7;">Privacy Policy</a>
+                        <a href="terms.html" class="text-white" style="opacity: 0.7;">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Back to top button
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('active');
+            } else {
+                backToTopBtn.classList.remove('active');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth scroll for service links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

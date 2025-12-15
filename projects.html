@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects | Mulungi Interiors | Portfolio of Interior Design Work in Kampala</title>
+    
+    <meta name="description" content="View our portfolio of completed interior design projects in Kampala - residential, commercial, and custom furniture installations.">
+    
+    <!-- CSS & FONT CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/line-awesome@1.3.0/dist/line-awesome/css/line-awesome.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    
+    <style>
+        :root {
+            --primary-color: #0b6b63;
+            --primary-dark: #084c46;
+            --neutral-light: #f8f8f8;
+            --neutral-medium: #f1f1f1;
+            --neutral-dark: #333333;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.15);
+            --radius-md: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        .projects-hero {
+            background: linear-gradient(rgba(11, 107, 99, 0.9), rgba(11, 107, 99, 0.8)), url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: white;
+            padding: 120px 0 80px;
+        }
+        
+        /* Filter Buttons */
+        .filter-buttons .btn {
+            margin: 5px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--neutral-medium);
+            background: white;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        
+        .filter-buttons .btn:hover,
+        .filter-buttons .btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        /* Masonry Grid */
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 30px;
+        }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 30px;
+        }
+        
+        .project-card {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            background: white;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .project-image {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+        
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 107, 99, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .project-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .project-info {
+            padding: 20px;
+        }
+        
+        /* Project Modal */
+        .project-modal .modal-dialog {
+            max-width: 1000px;
+        }
+        
+        .project-modal .modal-content {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: none;
+        }
+        
+        .project-slider {
+            position: relative;
+        }
+        
+        .project-slider .swiper-slide {
+            height: 500px;
+        }
+        
+        .project-slider .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .project-details {
+            padding: 30px;
+        }
+        
+        .project-specs {
+            background: var(--neutral-light);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--neutral-medium);
+        }
+        
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Responsive Masonry */
+        @media (max-width: 992px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+            
+            .projects-hero {
+                padding: 100px 0 60px;
+            }
+            
+            .project-slider .swiper-slide {
+                height: 300px;
+            }
+        }
+        
+        /* Shared styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 12px 32px;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="las la-arrow-up"></i>
+    </div>
+    
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20your%20services" 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Chat with us on WhatsApp">
+        <i class="lab la-whatsapp"></i>
+    </a>
+    
+    <!-- Header -->
+    <header class="header" id="main-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="logo">
+                        <span class="logo-text">Mulungi Interiors</span>
+                    </div>
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="showroom.html">Showroom</a></li>
+                        <li class="nav-item"><a class="nav-link" href="branches.html">Branches</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        <li class="nav-item ms-lg-2"><a class="btn btn-primary" href="contact.html#quote-form">Get Quote</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main>
+        <!-- Projects Hero -->
+        <section class="projects-hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8" data-aos="fade-right">
+                        <h1 class="display-4 fw-bold mb-4">Our Portfolio</h1>
+                        <p class="lead mb-0" style="opacity: 0.9;">
+                            Explore our completed interior design projects across Kampala - from residential makeovers to commercial spaces.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Projects Filter -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="section-title text-center mb-5" data-aos="fade-up">
+                    <h2>Browse Our Work</h2>
+                    <p class="text-muted">Filter by category to see specific types of projects</p>
+                </div>
+                
+                <div class="filter-buttons text-center mb-5" data-aos="fade-up">
+                    <button class="btn active" data-filter="all">All Projects</button>
+                    <button class="btn" data-filter="residential">Residential</button>
+                    <button class="btn" data-filter="commercial">Commercial</button>
+                    <button class="btn" data-filter="tv-walls">TV Walls</button>
+                    <button class="btn" data-filter="kitchens">Kitchens</button>
+                    <button class="btn" data-filter="wardrobes">Wardrobes</button>
+                    <button class="btn" data-filter="gypsum">Gypsum Work</button>
+                </div>
+                
+                <!-- Projects Grid -->
+                <div class="masonry-grid" id="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="masonry-item" data-category="residential tv-walls" data-aos="fade-up">
+                        <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal1">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Modern living room with custom TV wall" 
+                                     loading="lazy">
+                                <div class="project-category">Residential</div>
+                                <div class="project-overlay">
+                                    <button class="btn btn-light">View Details</button>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h5 class="mb-2">Kololo Residence</h5>
+                                <p class="text-muted small mb-0">Modern living room transformation with custom TV wall unit and integrated lighting.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="masonry-item" data-category="residential kitchens" data-aos="fade-up" data-aos-delay="100">
+                        <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal2">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Contemporary kitchen design" 
+                                     loading="lazy">
+                                <div class="project-category">Residential</div>
+                                <div class="project-overlay">
+                                    <button class="btn btn-light">View Details</button>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h5 class="mb-2">Najjera Kitchen Makeover</h5>
+                                <p class="text-muted small mb-0">Complete kitchen renovation with custom cabinetry and quartz countertops.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 3 -->
+                    <div class="masonry-item" data-category="residential wardrobes" data-aos="fade-up" data-aos-delay="200">
+                        <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal3">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Custom walk-in wardrobe" 
+                                     loading="lazy">
+                                <div class="project-category">Residential</div>
+                                <div class="project-overlay">
+                                    <button class="btn btn-light">View Details</button>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h5 class="mb-2">Munyonyo Master Bedroom</h5>
+                                <p class="text-muted small mb-0">Custom walk-in wardrobe with organization system and mirror doors.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 4 -->
+                    <div class="masonry-item" data-category="commercial gypsum" data-aos="fade-up" data-aos-delay="100">
+                        <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal4">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Office space with gypsum ceiling" 
+                                     loading="lazy">
+                                <div class="project-category">Commercial</div>
+                                <div class="project-overlay">
+                                    <button class="btn btn-light">View Details</button>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h5 class="mb-2">Kampala Office Interior</h5>
+                                <p class="text-muted small mb-0">Corporate office design with gypsum ceilings and modern workstation layout.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 5 -->
+                    <div class="masonry-item" data-category="residential tv-walls gypsum" data-aos="fade-up" data-aos-delay="200">
+                        <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal5">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1558036117-15e82a2c9a9a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Living room with false ceiling" 
+                                     loading="lazy">
+                                <div class="project-category">Residential</div>
+                                <div class="project-overlay">
+                                    <button class="btn btn-light">View Details</button>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h5 class="mb-2">Bugolobi Apartment</h5>
+                                <p class="text-muted small mb-0">Complete living room makeover with false ceiling and custom entertainment unit.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 6 -->
+                    <div class="masonry-item" data-category="commercial" data-aos="fade-up" data-aos-delay="100">
+                        <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal6">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Restaurant interior design" 
+                                     loading="lazy">
+                                <div class="project-category">Commercial</div>
+                                <div class="project-overlay">
+                                    <button class="btn btn-light">View Details</button>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h5 class="mb-2">Kololo Restaurant</h5>
+                                <p class="text-muted small mb-0">Complete restaurant interior including seating, lighting, and decorative elements.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5" data-aos="fade-up">
+                    <a href="contact.html#quote-form" class="btn btn-primary btn-lg">Start Your Project</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials -->
+        <section class="py-5">
+            <div class="container">
+                <div class="section-title text-center mb-5" data-aos="fade-up">
+                    <h2>Client Testimonials</h2>
+                    <p class="text-muted">What our clients say about our work</p>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="testimonial-card bg-light rounded-3 p-4 h-100">
+                            <div class="d-flex align-items-center mb-4">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" 
+                                     alt="Client testimonial" 
+                                     class="rounded-circle me-3"
+                                     style="width: 60px; height: 60px; object-fit: cover;">
+                                <div>
+                                    <h5 class="mb-1">Robert M.</h5>
+                                    <p class="text-muted small mb-0">Kololo Residence</p>
+                                </div>
+                            </div>
+                            <p class="mb-0">
+                                "Mulungi Interiors transformed our living room beyond expectations. The TV wall unit is not just beautiful but incredibly functional. Professional team from start to finish."
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="testimonial-card bg-light rounded-3 p-4 h-100">
+                            <div class="d-flex align-items-center mb-4">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b786d4d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" 
+                                     alt="Client testimonial" 
+                                     class="rounded-circle me-3"
+                                     style="width: 60px; height: 60px; object-fit: cover;">
+                                <div>
+                                    <h5 class="mb-1">Sarah K.</h5>
+                                    <p class="text-muted small mb-0">Najjera Kitchen</p>
+                                </div>
+                            </div>
+                            <p class="mb-0">
+                                "Our kitchen renovation was seamless. The design team understood exactly what we wanted and delivered on time and within budget. The quality is outstanding."
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="testimonial-card bg-light rounded-3 p-4 h-100">
+                            <div class="d-flex align-items-center mb-4">
+                                <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" 
+                                     alt="Client testimonial" 
+                                     class="rounded-circle me-3"
+                                     style="width: 60px; height: 60px; object-fit: cover;">
+                                <div>
+                                    <h5 class="mb-1">James T.</h5>
+                                    <p class="text-muted small mb-0">Office Interior</p>
+                                </div>
+                            </div>
+                            <p class="mb-0">
+                                "We hired Mulungi Interiors for our office renovation. The space is now more productive and professional. Their attention to detail and project management was excellent."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Project Modals -->
+    <!-- Modal 1 -->
+    <div class="modal fade project-modal" id="projectModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="project-slider">
+                        <div class="swiper" id="projectSlider1">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                         alt="Kololo Residence living room">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                         alt="Kololo Residence living room angle 2">
+                                </div>
+                            </div>
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="mb-3">Kololo Residence - Living Room Transformation</h3>
+                        <p class="mb-4">
+                            This modern living room transformation in Kololo features a custom TV wall unit with integrated LED lighting, hidden cable management, and built-in storage. The design creates a focal point while maintaining functionality.
+                        </p>
+                        
+                        <div class="project-specs">
+                            <h5 class="mb-3">Project Details</h5>
+                            <div class="spec-item">
+                                <span>Location:</span>
+                                <span>Kololo, Kampala</span>
+                            </div>
+                            <div class="spec-item">
+                                <span>Project Type:</span>
+                                <span>Residential</span>
+                            </div>
+                            <div class="spec-item">
+                                <span>Services:</span>
+                                <span>False TV Wall, Lighting, Custom Furniture</span>
+                            </div>
+                            <div class="spec-item">
+                                <span>Duration:</span>
+                                <span>3 Weeks</span>
+                            </div>
+                            <div class="spec-item">
+                                <span>Completed:</span>
+                                <span>March 2023</span>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex gap-3 mt-4">
+                            <a href="contact.html#quote-form" class="btn btn-primary">Get Similar Quote</a>
+                            <button class="btn btn-outline-primary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal 2 -->
+    <div class="modal fade project-modal" id="projectModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="project-slider">
+                        <div class="swiper" id="projectSlider2">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                         alt="Najjera kitchen">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="mb-3">Najjera Kitchen Makeover</h3>
+                        <p class="mb-4">
+                            Complete kitchen renovation featuring custom cabinetry, quartz countertops, and efficient layout design. The project maximized storage space while creating a bright, modern cooking environment.
+                        </p>
+                        
+                        <div class="project-specs">
+                            <h5 class="mb-3">Project Details</h5>
+                            <div class="spec-item">
+                                <span>Location:</span>
+                                <span>Najjera, Kampala</span>
+                            </div>
+                            <div class="spec-item">
+                                <span>Project Type:</span>
+                                <span>Residential</span>
+                            </div>
+                            <div class="spec-item">
+                                <span>Services:</span>
+                                <span>Custom Kitchen, Cabinetry, Countertops</span>
+                            </div>
+                            <div class="spec-item">
+                                <span>Duration:</span>
+                                <span>4 Weeks</span>
+                            </div>
+                            <div class="spec-item">
+                                <span>Completed:</span>
+                                <span>January 2023</span>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex gap-3 mt-4">
+                            <a href="contact.html#quote-form" class="btn btn-primary">Get Kitchen Quote</a>
+                            <button class="btn btn-outline-primary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add more modals for other projects as needed -->
+    
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-brand mb-3">
+                        <h3 class="text-white">Mulungi Interiors</h3>
+                    </div>
+                    <p class="mb-4" style="opacity: 0.8;">
+                        Transforming interiors in Kampala with innovative design and quality craftsmanship since our inception.
+                    </p>
+                    <div class="contact-info">
+                        <p class="mb-2">
+                            <i class="las la-phone me-2"></i>
+                            <strong>+256 704 004 772</strong>
+                        </p>
+                        <p class="mb-2">
+                            <i class="las la-envelope me-2"></i>
+                            <a href="mailto:info@mulungi-interiors.com" class="text-white" style="opacity: 0.9;">info@mulungi-interiors.com</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white" style="opacity: 0.8;">Home</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-white" style="opacity: 0.8;">About Us</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-white" style="opacity: 0.8;">Services</a></li>
+                        <li class="mb-2"><a href="projects.html" class="text-white" style="opacity: 0.8;">Projects</a></li>
+                        <li><a href="contact.html" class="text-white" style="opacity: 0.8;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Our Services</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2" style="opacity: 0.8;">Interior Design</li>
+                        <li class="mb-2" style="opacity: 0.8;">Custom Furniture</li>
+                        <li class="mb-2" style="opacity: 0.8;">Gypsum Ceilings & Walls</li>
+                        <li class="mb-2" style="opacity: 0.8;">Showroom Furniture Sales</li>
+                        <li style="opacity: 0.8;">After-Sales Service</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h5 class="mb-3">Our Branches</h5>
+                    <div class="mb-4">
+                        <p class="mb-2" style="opacity: 0.8;">
+                            <i class="las la-map-marker me-2"></i>
+                            <strong>Namuwongo Rd:</strong> Eighth St, Kampala
+                        </p>
+                        <p style="opacity: 0.8;">
+                            <i class="las la-map-marker me-2"></i>
+                            <strong>Gayaza Road:</strong> Kumbuzi, Kampala
+                        </p>
+                    </div>
+                    
+                    <h5 class="mb-3">Follow Us</h5>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="text-white me-3" style="font-size: 1.2rem; opacity: 0.8;" aria-label="Facebook">
+                            <i class="lab la-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="text-white me-3" style="font-size: 1.2rem; opacity: 0.8;" aria-label="Instagram">
+                            <i class="lab la-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="text-white" style="font-size: 1.2rem; opacity: 0.8;" aria-label="Twitter">
+                            <i class="lab la-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="mb-0" style="opacity: 0.7;">
+                        &copy; <span id="currentYear"></span> Mulungi Interiors. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0" style="opacity: 0.7;">
+                        <a href="privacy.html" class="text-white me-3" style="opacity: 0.7;">Privacy Policy</a>
+                        <a href="terms.html" class="text-white" style="opacity: 0.7;">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Back to top button
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('active');
+            } else {
+                backToTopBtn.classList.remove('active');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Project filtering
+        const filterButtons = document.querySelectorAll('.filter-buttons .btn');
+        const projectItems = document.querySelectorAll('.masonry-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Get filter value
+                const filterValue = this.getAttribute('data-filter');
+                
+                // Show/hide projects based on filter
+                projectItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category').includes(filterValue)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Initialize Swiper for project modals
+        const projectSliders = [];
+        
+        // Initialize each slider when modal is shown
+        document.querySelectorAll('.project-modal').forEach((modal, index) => {
+            modal.addEventListener('shown.bs.modal', function() {
+                const sliderId = `projectSlider${index + 1}`;
+                const sliderElement = document.getElementById(sliderId);
+                
+                if (sliderElement && !projectSliders[index]) {
+                    projectSliders[index] = new Swiper(sliderElement, {
+                        navigation: {
+                            nextEl: '.swiper-button-next',
+                            prevEl: '.swiper-button-prev',
+                        },
+                        pagination: {
+                            el: '.swiper-pagination',
+                            clickable: true,
+                        },
+                        loop: true,
+                        autoplay: {
+                            delay: 5000,
+                            disableOnInteraction: false,
+                        },
+                    });
+                }
+            });
+            
+            // Destroy slider when modal is hidden
+            modal.addEventListener('hidden.bs.modal', function() {
+                if (projectSliders[index]) {
+                    projectSliders[index].destroy();
+                    projectSliders[index] = null;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
