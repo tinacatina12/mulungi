@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mulungi Interiors | Beautiful Interiors. Functional Furniture. Crafted for Kampala.</title>
+    
+    <!-- Meta Tags for SEO & Social -->
+    <meta name="description" content="Custom interior design, false TV walls, kitchens, wardrobes, and showroom furniture in Kampala. Visit our showrooms at Namuwongo Rd and Gayaza Road.">
+    <meta name="keywords" content="interior design Kampala, custom furniture Uganda, false ceilings, TV wall units, kitchen design, wardrobe installation, gypsum ceilings">
+    <meta name="author" content="Mulungi Interiors">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mulungi-interiors.com/">
+    <meta property="og:title" content="Mulungi Interiors | Transforming Spaces in Kampala">
+    <meta property="og:description" content="Custom interior design, false TV walls, kitchens, wardrobes, and showroom furniture in Kampala.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=630&q=80">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mulungi-interiors.com/">
+    <meta property="twitter:title" content="Mulungi Interiors | Transforming Spaces in Kampala">
+    <meta property="twitter:description" content="Custom interior design, false TV walls, kitchens, wardrobes, and showroom furniture in Kampala.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=630&q=80">
+    
+    <!-- Structured Data for Local Business -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Mulungi Interiors",
+        "image": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=630&q=80",
+        "description": "Custom interior design, false TV walls, kitchens, wardrobes, and showroom furniture in Kampala.",
+        "address": [
+            {
+                "@type": "PostalAddress",
+                "streetAddress": "Namuwongo Rd, Eighth St",
+                "addressLocality": "Kampala",
+                "addressCountry": "Uganda"
+            },
+            {
+                "@type": "PostalAddress",
+                "streetAddress": "Kumbuzi, Gayaza Road",
+                "addressLocality": "Kampala",
+                "addressCountry": "Uganda"
+            }
+        ],
+        "telephone": "+256704004772",
+        "openingHours": "Mo-Fr 08:00-18:00, Sa 09:00-16:00",
+        "url": "https://mulungi-interiors.com",
+        "priceRange": "$$",
+        "areaServed": "Kampala, Uganda"
+    }
+    </script>
+    
+    <!-- ===== CSS & FONT CDNs ===== -->
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts: Poppins (headlines) + Inter (body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icon Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/line-awesome@1.3.0/dist/line-awesome/css/line-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/themify-icons@0.1.2/css/themify-icons.css">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Critical CSS (inline for performance) -->
+    <style>
+        :root {
+            --primary-color: #0b6b63;
+            --primary-dark: #084c46;
+            --primary-light: #0e8a7f;
+            --secondary-color: #d4a574;
+            --secondary-dark: #b88a5e;
+            --neutral-light: #f8f8f8;
+            --neutral-medium: #f1f1f1;
+            --neutral-dark: #333333;
+            --neutral-gray: #666666;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-light: #888888;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.15);
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--neutral-dark);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+        }
+        
+        h3 {
+            font-size: 1.75rem;
+        }
+        
+        h4 {
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+        
+        /* Skip to content link for accessibility */
+        .skip-to-content {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 16px;
+            z-index: 9999;
+            border-radius: 0 0 4px 0;
+        }
+        
+        .skip-to-content:focus {
+            top: 0;
+        }
+        
+        /* Loading animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--neutral-medium);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Three.js Canvas Container */
+        #threejs-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+        
+        /* Cookie consent banner */
+        .cookie-consent {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 -2px 20px rgba(0,0,0,0.1);
+            z-index: 999;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .cookie-consent.active {
+            transform: translateY(0);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            h3 {
+                font-size: 1.5rem;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+            
+            .btn {
+                padding: 10px 24px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.75rem;
+            }
+            
+            .section-padding {
+                padding: 40px 0;
+            }
+        }
+        
+        /* Reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            
+            .loader-spinner {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to content link (accessibility) -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+    
+    <!-- Loading screen -->
+    <div class="loader" id="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+    
+    <!-- Back to top button -->
+    <div class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="las la-arrow-up"></i>
+    </div>
+    
+    <!-- Cookie consent banner -->
+    <div class="cookie-consent" id="cookie-consent">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p>We use cookies to enhance your experience on our website. By continuing to browse, you agree to our use of cookies. <a href="privacy.html" style="color: var(--primary-color); text-decoration: underline;">Learn more</a></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button class="btn btn-primary me-2" id="accept-cookies">Accept</button>
+                    <button class="btn btn-outline" id="decline-cookies">Decline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20your%20services" 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Chat with us on WhatsApp">
+        <i class="lab la-whatsapp"></i>
+    </a>
+    
+    <!-- ===== HEADER & NAVIGATION ===== -->
+    <header class="header" id="main-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <!-- Logo -->
+                <a class="navbar-brand" href="index.html">
+                    <div class="logo">
+                        <span class="logo-text" style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.8rem; color: var(--primary-color);">Mulungi Interiors</span>
+                    </div>
+                </a>
+                
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <!-- Navigation Menu -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="services.html">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="projects.html">Projects</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="showroom.html">Showroom</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="branches.html">Branches</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-primary" href="contact.html#quote-form">Get Quote</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main-content">
+        <!-- Hero Section with 3D Background -->
+        <section class="hero-section position-relative overflow-hidden" style="height: 100vh; min-height: 700px;">
+            <!-- Three.js Canvas Container -->
+            <div id="threejs-container"></div>
+            
+            <!-- Fallback static background for mobile/low performance -->
+            <div class="hero-fallback" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; display: none; z-index: 1;"></div>
+            
+            <!-- Hero Content -->
+            <div class="container position-relative" style="z-index: 2; height: 100%; display: flex; align-items: center;">
+                <div class="row align-items-center">
+                    <div class="col-lg-7" data-aos="fade-right" data-aos-duration="1000">
+                        <h1 class="text-white mb-4">Beautiful interiors. Functional furniture. Crafted for Kampala.</h1>
+                        <p class="lead text-white mb-4" style="font-size: 1.25rem; opacity: 0.9;">
+                            Custom TV walls, kitchens, wardrobes and showroom furniture — two branches, personal service.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 mb-5">
+                            <a href="contact.html#quote-form" class="btn btn-primary" style="padding: 14px 36px; font-size: 1.1rem;">
+                                Request a Free Quote
+                            </a>
+                            <a href="projects.html" class="btn btn-outline" style="border-color: white; color: white; padding: 14px 36px; font-size: 1.1rem;">
+                                View Our Projects
+                            </a>
+                        </div>
+                        <div class="contact-info text-white">
+                            <p class="mb-2">
+                                <i class="las la-phone me-2"></i>
+                                <strong>Call/WhatsApp:</strong> +256 704 004 772
+                            </p>
+                            <p>
+                                <i class="las la-map-marker me-2"></i>
+                                <strong>Two Locations:</strong> Namuwongo Rd & Gayaza Road, Kampala
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator position-absolute text-center" style="bottom: 30px; left: 0; right: 0; z-index: 2;">
+                <a href="#services" class="text-white" style="display: inline-block;">
+                    <span class="d-block mb-1">Explore</span>
+                    <i class="las la-chevron-down" style="font-size: 1.5rem; animation: bounce 2s infinite;"></i>
+                </a>
+            </div>
+        </section>
+        
+        <!-- Services Section -->
+        <section id="services" class="section-padding">
+            <div class="container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Our Specialized Services</h2>
+                    <p>From concept to completion, we transform your space with precision and style</p>
+                </div>
+                
+                <div class="row g-4">
+                    <!-- Service 1 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="service-card h-100 border-0 shadow-sm rounded-3 p-4">
+                            <div class="service-icon mb-4" style="width: 60px; height: 60px; background-color: var(--primary-color); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="las la-tv text-white" style="font-size: 1.8rem;"></i>
+                            </div>
+                            <h4 class="mb-3">False TV Wall Units</h4>
+                            <p class="mb-4">Custom-designed entertainment walls that blend functionality with aesthetics, creating a focal point for your living space.</p>
+                            <a href="services.html#tv-walls" class="text-primary fw-medium">Learn More <i class="las la-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="service-card h-100 border-0 shadow-sm rounded-3 p-4">
+                            <div class="service-icon mb-4" style="width: 60px; height: 60px; background-color: var(--primary-color); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="las la-utensils text-white" style="font-size: 1.8rem;"></i>
+                            </div>
+                            <h4 class="mb-3">Custom Kitchens</h4>
+                            <p class="mb-4">Bespoke kitchen designs that optimize space and workflow, combining beauty with practical functionality.</p>
+                            <a href="services.html#kitchens" class="text-primary fw-medium">Learn More <i class="las la-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="service-card h-100 border-0 shadow-sm rounded-3 p-4">
+                            <div class="service-icon mb-4" style="width: 60px; height: 60px; background-color: var(--primary-color); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="las la-archive text-white" style="font-size: 1.8rem;"></i>
+                            </div>
+                            <h4 class="mb-3">Wardrobes & Closets</h4>
+                            <p class="mb-4">Smart storage solutions tailored to your needs, maximizing space while maintaining elegance and organization.</p>
+                            <a href="services.html#wardrobes" class="text-primary fw-medium">Learn More <i class="las la-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional services in next row -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="service-card h-100 border-0 shadow-sm rounded-3 p-4">
+                            <div class="service-icon mb-4" style="width: 60px; height: 60px; background-color: var(--primary-color); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="las la-layer-group text-white" style="font-size: 1.8rem;"></i>
+                            </div>
+                            <h4 class="mb-3">Gypsum Ceilings & Walls</h4>
+                            <p class="mb-4">Modern false ceilings and decorative wall finishes that add depth and character to any room.</p>
+                            <a href="services.html#gypsum" class="text-primary fw-medium">Learn More <i class="las la-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 5 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="service-card h-100 border-0 shadow-sm rounded-3 p-4">
+                            <div class="service-icon mb-4" style="width: 60px; height: 60px; background-color: var(--primary-color); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="las la-couch text-white" style="font-size: 1.8rem;"></i>
+                            </div>
+                            <h4 class="mb-3">Custom Furniture</h4>
+                            <p class="mb-4">Handcrafted furniture pieces designed to fit your space perfectly and reflect your personal style.</p>
+                            <a href="services.html#furniture" class="text-primary fw-medium">Learn More <i class="las la-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 6 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="service-card h-100 border-0 shadow-sm rounded-3 p-4">
+                            <div class="service-icon mb-4" style="width: 60px; height: 60px; background-color: var(--primary-color); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="las la-store text-white" style="font-size: 1.8rem;"></i>
+                            </div>
+                            <h4 class="mb-3">Showroom Furniture Sales</h4>
+                            <p class="mb-4">Carefully curated furniture collections available for purchase at our Gayaza Road showroom.</p>
+                            <a href="showroom.html" class="text-primary fw-medium">Visit Showroom <i class="las la-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5" data-aos="fade-up">
+                    <a href="services.html" class="btn btn-outline" style="padding: 12px 40px;">View All Services</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Featured Projects Section -->
+        <section class="section-padding bg-light">
+            <div class="container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Featured Projects</h2>
+                    <p>See how we've transformed spaces across Kampala</p>
+                </div>
+                
+                <!-- Swiper Projects Slider -->
+                <div class="projects-slider position-relative" data-aos="fade-up">
+                    <div class="swiper" id="projectsSwiper">
+                        <div class="swiper-wrapper">
+                            <!-- Project 1 -->
+                            <div class="swiper-slide">
+                                <div class="project-card border-0 rounded-3 overflow-hidden shadow-lg">
+                                    <div class="project-image position-relative overflow-hidden" style="height: 300px;">
+                                        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Modern living room with custom TV wall unit" 
+                                             class="img-fluid w-100 h-100 object-fit-cover"
+                                             loading="lazy">
+                                        <div class="project-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" 
+                                             style="background: rgba(11, 107, 99, 0.85); opacity: 0; transition: var(--transition);">
+                                            <a href="projects.html#project1" class="btn btn-primary">View Details</a>
+                                        </div>
+                                    </div>
+                                    <div class="project-content p-4">
+                                        <h5 class="mb-2">Modern Living Room Transformation</h5>
+                                        <p class="text-muted small mb-0">Custom TV wall unit with integrated lighting and storage</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Project 2 -->
+                            <div class="swiper-slide">
+                                <div class="project-card border-0 rounded-3 overflow-hidden shadow-lg">
+                                    <div class="project-image position-relative overflow-hidden" style="height: 300px;">
+                                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Contemporary kitchen design" 
+                                             class="img-fluid w-100 h-100 object-fit-cover"
+                                             loading="lazy">
+                                        <div class="project-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" 
+                                             style="background: rgba(11, 107, 99, 0.85); opacity: 0; transition: var(--transition);">
+                                            <a href="projects.html#project2" class="btn btn-primary">View Details</a>
+                                        </div>
+                                    </div>
+                                    <div class="project-content p-4">
+                                        <h5 class="mb-2">Contemporary Kitchen Makeover</h5>
+                                        <p class="text-muted small mb-0">Custom cabinetry with quartz countertops</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Project 3 -->
+                            <div class="swiper-slide">
+                                <div class="project-card border-0 rounded-3 overflow-hidden shadow-lg">
+                                    <div class="project-image position-relative overflow-hidden" style="height: 300px;">
+                                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Elegant bedroom with custom wardrobe" 
+                                             class="img-fluid w-100 h-100 object-fit-cover"
+                                             loading="lazy">
+                                        <div class="project-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" 
+                                             style="background: rgba(11, 107, 99, 0.85); opacity: 0; transition: var(--transition);">
+                                            <a href="projects.html#project3" class="btn btn-primary">View Details</a>
+                                        </div>
+                                    </div>
+                                    <div class="project-content p-4">
+                                        <h5 class="mb-2">Master Bedroom Elegance</h5>
+                                        <p class="text-muted small mb-0">Walk-in wardrobe with custom organization system</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Project 4 -->
+                            <div class="swiper-slide">
+                                <div class="project-card border-0 rounded-3 overflow-hidden shadow-lg">
+                                    <div class="project-image position-relative overflow-hidden" style="height: 300px;">
+                                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Office space with gypsum ceiling design" 
+                                             class="img-fluid w-100 h-100 object-fit-cover"
+                                             loading="lazy">
+                                        <div class="project-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" 
+                                             style="background: rgba(11, 107, 99, 0.85); opacity: 0; transition: var(--transition);">
+                                            <a href="projects.html#project4" class="btn btn-primary">View Details</a>
+                                        </div>
+                                    </div>
+                                    <div class="project-content p-4">
+                                        <h5 class="mb-2">Modern Office Space</h5>
+                                        <p class="text-muted small mb-0">Gypsum ceiling with integrated lighting design</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Swiper Navigation -->
+                        <div class="swiper-button-next" style="color: var(--primary-color);"></div>
+                        <div class="swiper-button-prev" style="color: var(--primary-color);"></div>
+                        
+                        <!-- Swiper Pagination -->
+                        <div class="swiper-pagination mt-4"></div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5" data-aos="fade-up">
+                    <a href="projects.html" class="btn btn-primary" style="padding: 12px 40px;">View All Projects</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="section-padding" style="background-color: var(--primary-color);">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mb-4 mb-lg-0" data-aos="fade-right">
+                        <h2 class="text-white mb-3">Ready to Transform Your Space?</h2>
+                        <p class="text-white mb-0" style="opacity: 0.9;">
+                            Get a free consultation and quote from our interior design experts. Visit our showroom or schedule an on-site visit.
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                        <a href="contact.html#quote-form" class="btn btn-light" style="padding: 14px 40px; font-size: 1.1rem;">
+                            Get Your Free Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Company Info -->
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-brand mb-3">
+                        <h3 class="text-white">Mulungi Interiors</h3>
+                    </div>
+                    <p class="mb-4" style="opacity: 0.8;">
+                        Transforming interiors in Kampala with innovative design and quality craftsmanship since our inception.
+                    </p>
+                    <div class="contact-info">
+                        <p class="mb-2">
+                            <i class="las la-phone me-2"></i>
+                            <strong>+256 704 004 772</strong>
+                        </p>
+                        <p class="mb-2">
+                            <i class="las la-envelope me-2"></i>
+                            <a href="mailto:info@mulungi-interiors.com" class="text-white" style="opacity: 0.9;">info@mulungi-interiors.com</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white" style="opacity: 0.8;">Home</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-white" style="opacity: 0.8;">About Us</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-white" style="opacity: 0.8;">Services</a></li>
+                        <li class="mb-2"><a href="projects.html" class="text-white" style="opacity: 0.8;">Projects</a></li>
+                        <li><a href="contact.html" class="text-white" style="opacity: 0.8;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services Footer -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Our Services</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2" style="opacity: 0.8;">Interior Design</li>
+                        <li class="mb-2" style="opacity: 0.8;">Custom Furniture</li>
+                        <li class="mb-2" style="opacity: 0.8;">Gypsum Ceilings & Walls</li>
+                        <li class="mb-2" style="opacity: 0.8;">Showroom Furniture Sales</li>
+                        <li style="opacity: 0.8;">After-Sales Service</li>
+                    </ul>
+                </div>
+                
+                <!-- Branches & Social -->
+                <div class="col-lg-3">
+                    <h5 class="mb-3">Our Branches</h5>
+                    <div class="mb-4">
+                        <p class="mb-2" style="opacity: 0.8;">
+                            <i class="las la-map-marker me-2"></i>
+                            <strong>Namuwongo Rd:</strong> Eighth St, Kampala
+                        </p>
+                        <p style="opacity: 0.8;">
+                            <i class="las la-map-marker me-2"></i>
+                            <strong>Gayaza Road:</strong> Kumbuzi, Kampala
+                        </p>
+                    </div>
+                    
+                    <h5 class="mb-3">Follow Us</h5>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="text-white me-3" style="font-size: 1.2rem; opacity: 0.8;" aria-label="Facebook">
+                            <i class="lab la-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="text-white me-3" style="font-size: 1.2rem; opacity: 0.8;" aria-label="Instagram">
+                            <i class="lab la-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="text-white" style="font-size: 1.2rem; opacity: 0.8;" aria-label="Twitter">
+                            <i class="lab la-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="mb-0" style="opacity: 0.7;">
+                        &copy; <span id="currentYear"></span> Mulungi Interiors. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0" style="opacity: 0.7;">
+                        <a href="privacy.html" class="text-white me-3" style="opacity: 0.7;">Privacy Policy</a>
+                        <a href="terms.html" class="text-white" style="opacity: 0.7;">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ===== JAVASCRIPT LIBRARY CDNs ===== -->
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    
+    <!-- AOS (Animate on Scroll) -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <!-- Main JavaScript File (will be external) -->
+    <script>
+        // Configuration object for easy customization
+        const CONFIG = {
+            companyName: "Mulungi Interiors",
+            phone: "+256 704 004 772",
+            whatsapp: "https://wa.me/256704004772?text=Hi%20Mulungi%20Interiors,%20I%20would%20like%20to%20inquire%20about%20your%20services",
+            branches: [
+                {
+                    name: "Namuwongo Branch",
+                    address: "Namuwongo Rd, Eighth St, Kampala, Uganda",
+                    hours: "Mon-Fri: 8:00 AM - 6:00 PM, Sat: 9:00 AM - 4:00 PM"
+                },
+                {
+                    name: "Gayaza Road Branch",
+                    address: "Kumbuzi, Gayaza Road, Kampala, Uganda",
+                    hours: "Mon-Fri: 8:00 AM - 6:00 PM, Sat: 9:00 AM - 4:00 PM"
+                }
+            ],
+            emailjs: {
+                serviceId: "YOUR_SERVICE_ID", // Replace with your EmailJS service ID
+                templateId: "YOUR_TEMPLATE_ID", // Replace with your EmailJS template ID
+                publicKey: "YOUR_PUBLIC_KEY" // Replace with your EmailJS public key
+            }
+        };
+        
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize AOS
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+            
+            // Set current year in footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Show cookie consent banner if not accepted yet
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    document.getElementById('cookie-consent').classList.add('active');
+                }, 2000);
+            }
+            
+            // Cookie consent handlers
+            document.getElementById('accept-cookies')?.addEventListener('click', function() {
+                localStorage.setItem('cookiesAccepted', 'true');
+                document.getElementById('cookie-consent').classList.remove('active');
+            });
+            
+            document.getElementById('decline-cookies')?.addEventListener('click', function() {
+                document.getElementById('cookie-consent').classList.remove('active');
+            });
+            
+            // Initialize Swiper for projects slider
+            const projectsSwiper = new Swiper('#projectsSwiper', {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 2,
+                    },
+                    1024: {
+                        slidesPerView: 3,
+                    },
+                },
+            });
+            
+            // Back to top button
+            const backToTopBtn = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('active');
+                } else {
+                    backToTopBtn.classList.remove('active');
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Project card hover effects
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                const overlay = card.querySelector('.project-overlay');
+                
+                card.addEventListener('mouseenter', function() {
+                    overlay.style.opacity = '1';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    overlay.style.opacity = '0';
+                });
+            });
+            
+            // Initialize Three.js scene
+            initThreeJSScene();
+            
+            // Hide loader when everything is loaded
+            window.addEventListener('load', function() {
+                setTimeout(() => {
+                    document.getElementById('page-loader').classList.add('hidden');
+                }, 500);
+            });
+            
+            // Initialize EmailJS
+            // Uncomment and add your keys after setting up EmailJS account
+            // emailjs.init(CONFIG.emailjs.publicKey);
+        });
+        
+        // Three.js Scene Initialization
+        function initThreeJSScene() {
+            const container = document.getElementById('threejs-container');
+            const fallback = document.querySelector('.hero-fallback');
+            
+            // Check if device is mobile or has reduced motion preference
+            const isMobile = window.innerWidth <= 768;
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            
+            if (isMobile || prefersReducedMotion || !container) {
+                // Show fallback background on mobile or when reduced motion is preferred
+                if (fallback) fallback.style.display = 'block';
+                return;
+            }
+            
+            // Check if Three.js is available
+            if (typeof THREE === 'undefined') {
+                if (fallback) fallback.style.display = 'block';
+                return;
+            }
+            
+            try {
+                // Scene setup
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ 
+                    alpha: true, 
+                    antialias: true 
+                });
+                
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
+                
+                // Lighting
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+                scene.add(ambientLight);
+                
+                const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+                directionalLight.position.set(10, 10, 5);
+                scene.add(directionalLight);
+                
+                // Create abstract room/furniture elements
+                const geometry = new THREE.BoxGeometry(2, 2, 2);
+                const material = new THREE.MeshStandardMaterial({ 
+                    color: 0x0b6b63,
+                    roughness: 0.3,
+                    metalness: 0.2
+                });
+                
+                const cube = new THREE.Mesh(geometry, material);
+                cube.position.y = 1;
+                scene.add(cube);
+                
+                // Add more abstract elements
+                const torusGeometry = new THREE.TorusGeometry(1.5, 0.4, 16, 100);
+                const torusMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0xd4a574,
+                    roughness: 0.4,
+                    metalness: 0.1
+                });
+                const torus = new THREE.Mesh(torusGeometry, torusMaterial);
+                torus.position.y = 3;
+                torus.position.x = -3;
+                scene.add(torus);
+                
+                // Camera position
+                camera.position.z = 8;
+                camera.position.y = 2;
+                
+                // Mouse movement for parallax
+                let mouseX = 0;
+                let mouseY = 0;
+                
+                document.addEventListener('mousemove', (event) => {
+                    mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                    mouseY = (event.clientY / window.innerHeight) * 2 - 1;
+                });
+                
+                // Animation loop
+                function animate() {
+                    requestAnimationFrame(animate);
+                    
+                    // Rotate elements
+                    cube.rotation.x += 0.005;
+                    cube.rotation.y += 0.01;
+                    
+                    torus.rotation.x += 0.005;
+                    torus.rotation.y += 0.005;
+                    
+                    // Parallax effect based on mouse position
+                    camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.05;
+                    camera.position.y += (-mouseY * 0.5 - camera.position.y) * 0.05;
+                    
+                    camera.lookAt(scene.position);
+                    
+                    renderer.render(scene, camera);
+                }
+                
+                // Handle window resize
+                function onWindowResize() {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                }
+                
+                window.addEventListener('resize', onWindowResize);
+                
+                // Start animation
+                animate();
+                
+            } catch (error) {
+                console.error('Three.js initialization failed:', error);
+                // Show fallback if Three.js fails
+                if (fallback) fallback.style.display = 'block';
+            }
+        }
+        
+        // Form submission handler (example for contact form)
+        function handleFormSubmit(formId) {
+            const form = document.getElementById(formId);
+            if (!form) return;
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Form validation
+                const formData = new FormData(form);
+                let isValid = true;
+                
+                form.querySelectorAll('[required]').forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        field.classList.add('is-invalid');
+                    } else {
+                        field.classList.remove('is-invalid');
+                    }
+                });
+                
+                if (!isValid) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                // If EmailJS is configured
+                if (CONFIG.emailjs.publicKey !== 'YOUR_PUBLIC_KEY') {
+                    // Send form using EmailJS
+                    emailjs.sendForm(
+                        CONFIG.emailjs.serviceId,
+                        CONFIG.emailjs.templateId,
+                        form
+                    ).then(function(response) {
+                        alert('Thank you! Your message has been sent successfully.');
+                        form.reset();
+                    }, function(error) {
+                        alert('Sorry, there was an error sending your message. Please try again or contact us directly.');
+                        console.error('EmailJS error:', error);
+                    });
+                } else {
+                    // Fallback if EmailJS not configured
+                    alert('Form submission would send to: info@mulungi-interiors.com\n\nPlease set up EmailJS for actual form submission.');
+                    form.reset();
+                }
+            });
+        }
+    </script>
+    
+    <!-- Additional styles for specific elements -->
+    <style>
+        /* WhatsApp floating button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            transition: var(--transition);
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Bounce animation for scroll indicator */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        /* Sticky header on scroll */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header.scrolled {
+            padding: 10px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+        }
+        
+        /* Navbar link styles */
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            padding: 8px 16px !important;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-color);
+            background-color: rgba(11, 107, 99, 0.05);
+        }
+        
+        .navbar-nav .nav-link.active {
+            color: var(--primary-color);
+            background-color: rgba(11, 107, 99, 0.1);
+        }
+        
+        /* Responsive adjustments for Three.js */
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                left: 20px;
+            }
+            
+            .hero-section {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-section {
+                min-height: 500px;
+            }
+        }
+        
+        /* Swiper custom styles */
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 24px;
+        }
+        
+        .swiper-pagination-bullet {
+            width: 10px;
+            height: 10px;
+            background-color: var(--neutral-gray);
+            opacity: 0.5;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background-color: var(--primary-color);
+            opacity: 1;
+        }
+    </style>
+</body>
+</html>
